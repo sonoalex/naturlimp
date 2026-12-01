@@ -78,18 +78,18 @@ const servicesList = [
     ctaLabel: "Veure neteja d'oficines",
   },
   {
-    name: 'Apartaments turístics',
-    desc: 'Servei exprés de neteja integral, canvi i bugaderia de llençols i tovalloles, preparació check-in i desinfecció entre hostes.',
-    icon: 'tourist-apartments' as const,
-    href: '/ca/serveis/apartaments-turistics-tarragona/',
-    ctaLabel: 'Veure apartaments turístics',
-  },
-  {
     name: 'Residències, farmàcies, col·legis i centres de salut',
     desc: 'Protocols de màxima desinfecció i higiene hospitalària per a farmàcies, clíniques mèdiques, escoles i residències de gent gran.',
     icon: 'healthcare' as const,
     href: '/ca/serveis/neteja-centres-salut-colegis-tarragona/',
     ctaLabel: 'Veure centres de salut i educació',
+  },
+  {
+    name: 'Neteja de vidres i façanes',
+    desc: "Neteja professional de vidres, aparadors, finestrals i façanes envidrades en alçada amb aigua osmotitzada i sense necessitat de bastides.",
+    icon: 'windows' as const,
+    href: '/ca/serveis/neteja-vidres-tarragona/',
+    ctaLabel: 'Veure neteja de vidres',
   },
 ];
 
@@ -146,7 +146,7 @@ const beforeAfterItems = [
       <div class="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
         <!-- Breadcrumb -->
         <nav class="mb-6 flex items-center gap-2 text-xs text-white/50" aria-label="Ruta de navegació">
-          <a href="/ca" class="hover:text-white transition-colors">Inici</a>
+          <a href="/ca/" class="hover:text-white transition-colors">Inici</a>
           <span>/</span>
           <span class="text-[var(--color-primary)] font-medium">Serveis</span>
         </nav>

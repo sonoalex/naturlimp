@@ -112,9 +112,11 @@ async function handleContact(req, res) {
 }
 
 function serveStatic(req, res) {
-  let urlPath = decodeURIComponent(req.url.split('?')[0]);
+  const [rawPath, rawQuery] = (req.url || '/').split('?');
+  const urlPath = decodeURIComponent(rawPath);
+  const querySuffix = rawQuery ? `?${rawQuery}` : '';
 
-  // Handle redirects if any
+  // Handle legacy redirects
   const redirects = {
     '/blog': '/',
     '/ofertas': '/servicios/',
@@ -122,15 +124,30 @@ function serveStatic(req, res) {
     '/nuestros-servicios-1': '/servicios/',
     '/galeria-de-fotos': '/servicios/',
     '/promociones': '/servicios/',
+    '/es/servicios/apartamentos-turisticos-tarragona': '/servicios/',
+    '/ca/serveis/apartaments-turistics-tarragona': '/ca/serveis/',
   };
 
   const cleanPath = urlPath.replace(/\/$/, '') || '/';
   if (redirects[cleanPath]) {
-    res.writeHead(301, { Location: redirects[cleanPath] });
+    res.writeHead(301, { Location: `${redirects[cleanPath]}${querySuffix}` });
     return res.end();
   }
 
   let filePath = path.join(DIST_DIR, urlPath);
+
+  // Enforce trailing slash (301) for directory/page routes to prevent duplicate URLs
+  if (
+    urlPath !== '/' &&
+    !urlPath.endsWith('/') &&
+    !path.extname(urlPath) &&
+    fs.existsSync(filePath) &&
+    fs.statSync(filePath).isDirectory() &&
+    fs.existsSync(path.join(filePath, 'index.html'))
+  ) {
+    res.writeHead(301, { Location: `${encodeURI(urlPath)}/${querySuffix}` });
+    return res.end();
+  }
 
   // If path is a directory or lacks extension, try index.html
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
@@ -221,9 +238,21 @@ const server = http.createServer((req, res) => {
   // block search engine indexing via HTTP header (Google, Bing, etc. immediately obey this).
   const rawHost = req.headers['x-forwarded-host'] || req.headers.host || '';
   const host = String(rawHost).split(',')[0].trim().split(':')[0].toLowerCase();
+  const rawProto = req.headers['x-forwarded-proto'] || '';
+  const proto = String(rawProto).split(',')[0].trim().toLowerCase();
   const isProductionDomain = host === 'naturlimp.com' || host === 'www.naturlimp.com';
   if (!isProductionDomain) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  }
+
+  // Canonical host & HTTPS 301 redirect in production (consolidates http:// and www. into https://naturlimp.com)
+  if (
+    isProductionDomain &&
+    (req.method === 'GET' || req.method === 'HEAD') &&
+    (host === 'www.naturlimp.com' || proto === 'http')
+  ) {
+    res.writeHead(301, { Location: `https://naturlimp.com${req.url || '/'}` });
+    return res.end();
   }
 
   if (req.method === 'POST' && req.url === '/api/contact') {

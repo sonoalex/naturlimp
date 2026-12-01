@@ -11,8 +11,8 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
 ---
 
 <BaseLayout
-  title="Limpieza y mantenimiento de piscinas comunitarias en Tarragona | NaturLimp"
-  description="Servicio profesional de limpieza y mantenimiento de piscinas comunitarias en Tarragona, Salou, Cambrils y Vila-seca. Tratamiento del agua, limpieza de vasos y filtros. Presupuesto sin compromiso."
+  title="Limpieza y mantenimiento de piscinas en Tarragona | NaturLimp"
+  description="Limpieza, desinfección y mantenimiento de piscinas en Tarragona, Salou, Cambrils y Vila-seca. Control de pH, cloro, filtros y puesta a punto. Presupuesto 24h."
   lang="es"
   canonical="https://naturlimp.com/es/servicios/piscinas-comunitarias-tarragona/"
 >
@@ -25,7 +25,7 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
       serviceNum="03"
       serviceTag="Piscinas · Aguas · Temporada completa"
       breadcrumb="Piscinas comunitarias"
-      headline="Piscinas comunitarias en Tarragona y la Costa Daurada"
+      headline="Limpieza y mantenimiento de piscinas en Tarragona"
       subheadline="Limpieza, desinfección y mantenimiento de piscinas de comunidades de abril a octubre. Equipo especializado con formación en tratamiento de aguas."
       stats={[
         { value: '50+', label: 'piscinas en servicio' },
@@ -51,6 +51,28 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
       ]}
       zonesText="Realizamos mantenimiento de piscinas comunitarias en Salou, Cambrils, Vila-seca, Miami Platja, Torredembarra, Altafulla y toda la Costa Daurada. También en Tarragona y Reus. Servicio disponible de abril a octubre, con apertura y cierre de temporada incluidos."
       zones={['Salou', 'Cambrils', 'Vila-seca', 'Tarragona', 'Reus', 'Torredembarra', 'Altafulla', 'Miami Platja', 'Creixell', 'Calafell']}
+      details={{
+        eyebrow: 'Puesta a punto y control del agua',
+        title: 'Piscinas comunitarias y privadas cristalinas toda la temporada',
+        paragraphs: [
+          'En NaturLimp nos encargamos de la puesta a punto de inicio de temporada, la limpieza semanal del vaso y el control diario o periódico de cloro, pH, alcalinidad y depuradora. Cumplimos con la normativa sanitaria vigente para piscinas comunitarias en Catalunya.',
+          'Trabajamos con más de 50 comunidades de vecinos, apartamentos y particulares en Tarragona, Salou, Cambrils, Vila-seca, Torredembarra y Altafulla, dejando registro técnico en cada visita para total tranquilidad de la comunidad.',
+        ],
+      }}
+      faqs={[
+        {
+          q: '¿Incluís la puesta a punto de la piscina antes del verano?',
+          a: 'Sí. Realizamos vaciado o recuperación de agua verde, limpieza del vaso y juntas, revisión de filtros y bombas, tratamiento de choque y equilibrado químico para abrir la temporada con el agua cristalina.',
+        },
+        {
+          q: '¿Ofrecéis mantenimiento de piscinas en Salou, Cambrils y Vila-seca?',
+          a: 'Sí, cubrimos toda la Costa Daurada y Tarragona capital con rutas regulares de abril a octubre y servicio de hibernación en invierno.',
+        },
+        {
+          q: '¿Suministráis los productos químicos homologados?',
+          a: 'Podemos incluir los productos químicos homologados (cloro, reguladores de pH, floculantes y antialgas) en el presupuesto mensual o trabajar con el stock propio de la comunidad.',
+        },
+      ]}
     />
   </main>
   <Footer lang="es" t={flat} />

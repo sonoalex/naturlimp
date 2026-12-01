@@ -7,11 +7,11 @@
     "cta": "Pide Presupuesto"
   },
   "hero": {
-    "headline": "Limpieza profesional en Tarragona y alrededores",
-    "subheadline": "Comunidades, piscinas, final de obra y más. Equipo propio, seguro de responsabilidad civil y presupuesto sin compromiso.",
+    "headline": "Empresa de limpieza profesional en Tarragona y comarca",
+    "subheadline": "Empresa de limpieza profesional en Tarragona para comunidades, oficinas, locales, piscinas y final de obra. Equipo propio, seguro RC y presupuesto en 24 h.",
     "cta_primary": "Pide tu presupuesto",
     "cta_secondary": "Ver servicios",
-    "badge": "Radio de servicio: 30 km"
+    "badge": "Empresa de limpieza en Tarragona · Radio 30 km"
   },
   "trust": {
     "years": "años de experiencia",
@@ -58,10 +58,6 @@
       "offices": {
         "name": "Limpieza de oficinas y locales",
         "desc": "Mantenimiento diario o periódico para oficinas, despachos, comercios y naves sin alterar tu jornada laboral."
-      },
-      "tourist-apartments": {
-        "name": "Apartamentos turísticos",
-        "desc": "Limpieza express, cambio de lencería, reposición de amenities y desinfección completa entre huéspedes."
       },
       "healthcare": {
         "name": "Residencias, farmacias, colegios y centros de la salud",
@@ -146,7 +142,6 @@
       "windows": "Limpieza de cristales",
       "offices": "Oficinas y locales comerciales",
       "parking": "Limpieza de parkings y garajes",
-      "tourist-apartments": "Apartamentos turísticos",
       "healthcare": "Residencias, colegios y clínicas",
       "gardening": "Jardinería y zonas verdes",
       "painting": "Pintura y reformas",

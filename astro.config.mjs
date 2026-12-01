@@ -34,6 +34,8 @@ export default defineConfig({
     '/nuestros-servicios-1': '/servicios/',
     '/galeria-de-fotos': '/servicios/',
     '/promociones': '/servicios/',
+    '/es/servicios/apartamentos-turisticos-tarragona': '/servicios/',
+    '/ca/serveis/apartaments-turistics-tarragona': '/ca/serveis/',
   },
   compressHTML: true,
   image: {

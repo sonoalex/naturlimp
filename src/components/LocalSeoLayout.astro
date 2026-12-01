@@ -15,23 +15,33 @@ const { city, citySlug, distanceKm, province, t, lang } = Astro.props;
 const isEs = lang === 'es';
 const contactId = isEs ? 'contacto' : 'contacte';
 const canonicalUrl = isEs
-  ? `https://naturlimp.com/es/limpieza-profesional-${citySlug}`
-  : `https://naturlimp.com/ca/neteja-professional-${citySlug}`;
+  ? `https://naturlimp.com/es/limpieza-profesional-${citySlug}/`
+  : `https://naturlimp.com/ca/neteja-professional-${citySlug}/`;
 
 const serviceLinks = isEs ? [
-  { label: 'Limpieza de comunidades',  href: '/es/servicios/limpieza-comunidades-tarragona' },
-  { label: 'Piscinas comunitarias',    href: '/es/servicios/piscinas-comunitarias-tarragona' },
-  { label: 'Limpieza final de obra',   href: '/es/servicios/limpieza-final-obra-tarragona' },
-  { label: 'Abrillantado de suelos',   href: '/es/servicios/abrillantado-suelos-tarragona' },
-  { label: 'Limpieza de cristales',    href: '/es/servicios/limpieza-cristales-tarragona' },
-  { label: 'Limpieza de oficinas',     href: '/es/servicios/limpieza-oficinas-tarragona' },
+  { label: 'Limpieza de comunidades',       href: '/es/servicios/limpieza-comunidades-tarragona/' },
+  { label: 'Limpieza de oficinas y locales', href: '/es/servicios/limpieza-oficinas-tarragona/' },
+  { label: 'Limpieza final de obra',        href: '/es/servicios/limpieza-final-obra-tarragona/' },
+  { label: 'Piscinas comunitarias',         href: '/es/servicios/piscinas-comunitarias-tarragona/' },
+  { label: 'Pulidos y abrillantados',       href: '/es/servicios/abrillantado-suelos-tarragona/' },
+  { label: 'Limpieza de cristales y fachadas', href: '/es/servicios/limpieza-cristales-tarragona/' },
+  { label: 'Limpieza de parkings',          href: '/es/servicios/limpieza-parkings-tarragona/' },
+  { label: 'Jardinería y zonas verdes',     href: '/es/servicios/jardineria-tarragona/' },
+  { label: 'Centros de salud y colegios',   href: '/es/servicios/limpieza-centros-salud-colegios-tarragona/' },
+  { label: 'Pintura y reformas',            href: '/es/servicios/pintura-reformas-tarragona/' },
+  { label: 'Electricidad e instalaciones',  href: '/es/servicios/electricidad-tarragona/' },
 ] : [
-  { label: 'Neteja de comunitats',     href: '/ca/serveis/neteja-comunitats-tarragona' },
-  { label: 'Piscines comunitàries',    href: '/ca/serveis/neteja-piscines-tarragona' },
-  { label: "Neteja final d'obra",      href: '/ca/serveis/neteja-final-obra-tarragona' },
-  { label: 'Abrillantat de terres',    href: '/ca/serveis/abrillantat-terres-tarragona' },
-  { label: 'Neteja de vidres',         href: '/ca/serveis/neteja-vidres-tarragona' },
-  { label: "Neteja d'oficines",        href: '/ca/serveis/neteja-oficines-tarragona' },
+  { label: 'Neteja de comunitats',          href: '/ca/serveis/neteja-comunitats-tarragona/' },
+  { label: "Neteja d'oficines i locals",    href: '/ca/serveis/neteja-oficines-tarragona/' },
+  { label: "Neteja final d'obra",           href: '/ca/serveis/neteja-final-obra-tarragona/' },
+  { label: 'Piscines comunitàries',         href: '/ca/serveis/neteja-piscines-tarragona/' },
+  { label: 'Polits i abrillantats',         href: '/ca/serveis/abrillantat-terres-tarragona/' },
+  { label: 'Neteja de vidres i façanes',    href: '/ca/serveis/neteja-vidres-tarragona/' },
+  { label: 'Neteja de pàrquings',           href: '/ca/serveis/neteja-parquings-tarragona/' },
+  { label: 'Jardineria i zones verdes',     href: '/ca/serveis/jardineria-tarragona/' },
+  { label: 'Centres de salut i col·legis',  href: '/ca/serveis/neteja-centres-salut-colegis-tarragona/' },
+  { label: 'Pintura i reformes',            href: '/ca/serveis/pintura-reformes-tarragona/' },
+  { label: 'Electricitat i instal·lacions', href: '/ca/serveis/electricitat-tarragona/' },
 ];
 
 const proximityText = isEs
@@ -59,8 +69,8 @@ const localBusinessSchema = {
   "telephone": "+34603765253",
   "email": "nltarragona@gmail.com",
   "priceRange": "€€",
-  "image": "https://naturlimp.com/og-image.jpg",
-  "logo": "https://naturlimp.com/logo.png",
+  "image": "https://naturlimp.com/images/og-image.jpg",
+  "logo": "https://naturlimp.com/images/logo.png",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": city,
@@ -102,7 +112,7 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": isEs ? "Inicio" : "Inici", "item": isEs ? "https://naturlimp.com/" : "https://naturlimp.com/ca" },
+    { "@type": "ListItem", "position": 1, "name": isEs ? "Inicio" : "Inici", "item": isEs ? "https://naturlimp.com/" : "https://naturlimp.com/ca/" },
     { "@type": "ListItem", "position": 2, "name": isEs ? `Limpieza en ${city}` : `Neteja a ${city}`, "item": canonicalUrl }
   ]
 };
@@ -180,7 +190,7 @@ const whatsappMsg = isEs
     <div class="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-14">
       <nav aria-label="Breadcrumb" class="mb-8">
         <ol class="flex items-center gap-2 text-xs uppercase tracking-widest text-white/30">
-          <li><a href={isEs ? '/' : '/ca'} class="hover:text-white/60 transition-colors">{isEs ? 'Inicio' : 'Inici'}</a></li>
+          <li><a href={isEs ? '/' : '/ca/'} class="hover:text-white/60 transition-colors">{isEs ? 'Inicio' : 'Inici'}</a></li>
           <li aria-hidden="true" class="text-white/20">›</li>
           <li aria-current="page" class="text-white/50">{isEs ? `Limpieza en ${city}` : `Neteja a ${city}`}</li>
         </ol>
@@ -222,7 +232,7 @@ const whatsappMsg = isEs
 
       <div class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
         <div class="flex items-baseline gap-2">
-          <span class="font-display text-2xl font-bold text-[var(--color-primary-light)]">15</span>
+          <span class="font-display text-2xl font-bold text-[var(--color-primary-light)]">17</span>
           <span class="text-sm text-white/30">{isEs ? 'años de experiencia' : 'anys d\'experiència'}</span>
         </div>
         <div class="flex items-baseline gap-2">
