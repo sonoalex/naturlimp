@@ -12,6 +12,9 @@ const year = new Date().getFullYear();
 
 const isCa = lang === 'ca';
 const contactHref = isCa ? '#contacte' : '#contacto';
+const whatsappHref = isCa
+  ? "https://wa.me/34603765253?text=Hola%2C%20m%27agradaria%20demanar%20un%20pressupost"
+  : "https://wa.me/34603765253?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20un%20presupuesto";
 
 const serviceLinks = isCa ? [
   { label: 'Neteja de comunitats',                                  href: '/ca/serveis/neteja-comunitats-tarragona/' },
@@ -93,10 +96,10 @@ const zoneLinks = isCa ? [
           <ContactMethod
             type="whatsapp"
             value=""
-            href="https://wa.me/34603765253"
+            href={whatsappHref}
             variant="footer"
-            className="!p-0 !h-8 !w-8 items-center justify-center rounded-lg bg-white/5 !text-white/40 hover:!bg-white/10 hover:!text-white transition-all"
-            ariaLabel={isCa ? "WhatsApp de NaturLimp" : "WhatsApp de NaturLimp"}
+            className="!p-0 !h-9 !w-9 rounded-lg bg-[#25D366]/15 border border-[#25D366]/30 !text-[#25D366] hover:!bg-[#25D366] hover:!text-white hover:border-[#25D366] transition-all"
+            ariaLabel={isCa ? "Enviar missatge per WhatsApp a NaturLimp" : "Enviar mensaje por WhatsApp a NaturLimp"}
           />
         </div>
       </div>
@@ -130,6 +133,12 @@ const zoneLinks = isCa ? [
             type="phone"
             value="603 765 253"
             href="tel:+34603765253"
+            variant="footer"
+          />
+          <ContactMethod
+            type="whatsapp"
+            value={isCa ? 'WhatsApp directe' : 'WhatsApp directo'}
+            href={whatsappHref}
             variant="footer"
           />
           <ContactMethod

@@ -51,9 +51,13 @@ export default function ContactMethod({
   ariaLabel,
 }: Props) {
   const isLink = !!href;
+  const isExternal = !!href && /^https?:\/\//.test(href);
+  const hasText = Boolean(value || label);
   const Tag = isLink ? motion.a : 'div';
 
-  const baseStyles = "flex items-start gap-3 transition-colors duration-200";
+  const baseStyles = hasText
+    ? "flex items-start gap-3 transition-colors duration-200"
+    : "inline-flex items-center justify-center transition-colors duration-200";
   
   const variants = {
     default: "text-[var(--color-foreground)] hover:text-[var(--color-primary)]",
@@ -62,23 +66,27 @@ export default function ContactMethod({
     pill: "bg-white/5 border border-white/10 rounded-full px-4 py-2 text-white/80 hover:bg-white/10 hover:border-[var(--color-primary)]/40 text-sm",
   };
 
-  const iconContainerStyles = variant === 'pill' 
-    ? "text-[var(--color-primary-light)] shrink-0" 
-    : "mt-0.5 shrink-0";
+  const iconContainerStyles = !hasText
+    ? "flex items-center justify-center shrink-0"
+    : variant === 'pill'
+      ? "text-[var(--color-primary-light)] shrink-0"
+      : "mt-0.5 shrink-0";
 
   const content = (
     <>
       <span className={iconContainerStyles}>
         {icons[type]}
       </span>
-      <div className="flex flex-col">
-        {label && (
-          <span className="text-[10px] uppercase tracking-widest opacity-50 mb-0.5">
-            {label}
-          </span>
-        )}
-        <span className="leading-tight">{value}</span>
-      </div>
+      {hasText && (
+        <div className="flex flex-col">
+          {label && (
+            <span className="text-[10px] uppercase tracking-widest opacity-50 mb-0.5">
+              {label}
+            </span>
+          )}
+          <span className="leading-tight">{value}</span>
+        </div>
+      )}
     </>
   );
 
@@ -90,6 +98,8 @@ export default function ContactMethod({
   return (
     <Tag
       href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className={`${baseStyles} ${variants[variant]} ${className}`}
       aria-label={ariaLabel}
       {...motionProps}
