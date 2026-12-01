@@ -29,6 +29,24 @@ const currentPath = Astro.url.pathname;
 const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
 const isHome = normalizedPath === '/' || normalizedPath === '/ca/';
 
+// Complete ES <-> CA service slug mapping for valid hreflang alternates
+const serviceSlugMapEsToCa: Record<string, string> = {
+  'limpieza-comunidades-tarragona': 'neteja-comunitats-tarragona',
+  'jardineria-tarragona': 'jardineria-tarragona',
+  'piscinas-comunitarias-tarragona': 'neteja-piscines-tarragona',
+  'limpieza-parkings-tarragona': 'neteja-parquings-tarragona',
+  'abrillantado-suelos-tarragona': 'abrillantat-terres-tarragona',
+  'pintura-reformas-tarragona': 'pintura-reformes-tarragona',
+  'electricidad-tarragona': 'electricitat-tarragona',
+  'limpieza-final-obra-tarragona': 'neteja-final-obra-tarragona',
+  'limpieza-oficinas-tarragona': 'neteja-oficines-tarragona',
+  'limpieza-centros-salud-colegios-tarragona': 'neteja-centres-salut-colegis-tarragona',
+  'limpieza-cristales-tarragona': 'neteja-vidres-tarragona',
+};
+const serviceSlugMapCaToEs: Record<string, string> = Object.fromEntries(
+  Object.entries(serviceSlugMapEsToCa).map(([es, ca]) => [ca, es])
+);
+
 // Smart alternate hreflang URL resolution
 let resolvedAltPath = alternateUrl;
 if (!resolvedAltPath) {
@@ -46,7 +64,9 @@ if (!resolvedAltPath) {
     else if (normalizedPath.startsWith('/es/limpieza-profesional-')) {
       resolvedAltPath = normalizedPath.replace('/es/limpieza-profesional-', '/ca/neteja-professional-');
     } else if (normalizedPath.startsWith('/es/servicios/')) {
-      resolvedAltPath = normalizedPath.replace('/es/servicios/', '/ca/serveis/');
+      const slug = normalizedPath.replace('/es/servicios/', '').replace(/\/$/, '');
+      const mapped = serviceSlugMapEsToCa[slug] || slug;
+      resolvedAltPath = `/ca/serveis/${mapped}/`;
     } else {
       resolvedAltPath = `/ca${normalizedPath}`;
     }
@@ -60,15 +80,18 @@ if (!resolvedAltPath) {
     else if (normalizedPath.startsWith('/ca/neteja-professional-')) {
       resolvedAltPath = normalizedPath.replace('/ca/neteja-professional-', '/es/limpieza-profesional-');
     } else if (normalizedPath.startsWith('/ca/serveis/')) {
-      resolvedAltPath = normalizedPath.replace('/ca/serveis/', '/es/servicios/');
+      const slug = normalizedPath.replace('/ca/serveis/', '').replace(/\/$/, '');
+      const mapped = serviceSlugMapCaToEs[slug] || slug;
+      resolvedAltPath = `/es/servicios/${mapped}/`;
     } else {
       resolvedAltPath = normalizedPath.replace(/^\/ca/, '') || '/';
     }
   }
 }
 
-const canonicalHref = canonical ?? `${baseUrl}${normalizedPath}`;
-const alternateHref = `${baseUrl}${resolvedAltPath}`;
+const rawCanonical = canonical ?? `${baseUrl}${normalizedPath}`;
+const canonicalHref = rawCanonical.endsWith('/') ? rawCanonical : `${rawCanonical}/`;
+const alternateHref = `${baseUrl}${resolvedAltPath.endsWith('/') ? resolvedAltPath : `${resolvedAltPath}/`}`;
 const xDefaultHref = lang === 'es' ? canonicalHref : alternateHref;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
 ---
@@ -113,7 +136,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`
     <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NaturLimp Tarragona" />
-    <meta property="og:url" content={canonical ?? `${baseUrl}${currentPath}`} />
+    <meta property="og:url" content={canonicalHref} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'ca_ES'} />

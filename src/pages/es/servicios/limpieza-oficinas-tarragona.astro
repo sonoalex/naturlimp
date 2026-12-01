@@ -11,8 +11,8 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
 ---
 
 <BaseLayout
-  title="Limpieza de oficinas y locales comerciales en Tarragona | NaturLimp"
-  description="Servicio de limpieza profesional para oficinas, locales y espacios comerciales en Tarragona y comarca. Mantenimiento diario o periódico, horarios adaptados. Presupuesto sin compromiso."
+  title="Limpieza de oficinas y locales en Tarragona | NaturLimp"
+  description="Servicio de limpieza de oficinas, despachos, comercios y locales en Tarragona. Mantenimiento diario o periódico con horarios flexibles. Presupuesto en 24 h."
   lang="es"
   canonical="https://naturlimp.com/es/servicios/limpieza-oficinas-tarragona/"
 >
@@ -51,6 +51,28 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
       ]}
       zonesText="Prestamos servicio de limpieza de oficinas y locales en Tarragona (polígono Francolí, Eixample, Part Alta, Serrallo), Reus, Salou, Cambrils, Vila-seca, La Canonja, Constantí y todos los municipios en un radio de 30 km."
       zones={['Tarragona', 'Reus', 'Salou', 'Cambrils', 'Vila-seca', 'La Canonja', 'Constantí', 'Torredembarra', 'Valls']}
+      details={{
+        eyebrow: 'Limpieza para empresas y comercios',
+        title: 'Oficinas, despachos y locales comerciales siempre listos para tus clientes',
+        paragraphs: [
+          'La imagen y la higiene de tu negocio son la primera impresión que reciben clientes y empleados. Nuestro servicio de limpieza de oficinas y locales en Tarragona se adapta por completo a tu jornada: trabajamos a primera hora antes de abrir, tras el cierre o en fin de semana para no interrumpir tu actividad.',
+          'Atendemos despachos profesionales, oficinas corporativas, tiendas, franquicias y locales comerciales en Tarragona, Reus, Vila-seca, Salou y Cambrils. Todo el personal es propio, uniformado y asegurado, con protocolos específicos para equipos informáticos, mamparas de cristal, baños y zonas de atención al público.',
+        ],
+      }}
+      faqs={[
+        {
+          q: '¿Podéis limpiar nuestra oficina o local fuera del horario comercial?',
+          a: 'Sí. Adaptamos el calendario y la franja horaria a cada empresa: primera hora de la mañana, tarde-noche tras el cierre o fines de semana, sin interferir con tu equipo ni con tus clientes.',
+        },
+        {
+          q: '¿Qué frecuencias ofrecéis para la limpieza de oficinas y negocios en Tarragona?',
+          a: 'Ofrecemos planes diarios, de 2 o 3 días por semana, semanales o limpiezas puntuales a fondo. Ajustamos el presupuesto a los metros cuadrados y al tráfico real del local.',
+        },
+        {
+          q: '¿Incluís la limpieza de escaparates y cristales del local?',
+          a: 'Sí, podemos incluir la limpieza periódica de escaparates, puertas acristaladas y mamparas divisorias dentro del mismo contrato de mantenimiento.',
+        },
+      ]}
     />
   </main>
   <Footer lang="es" t={flat} />

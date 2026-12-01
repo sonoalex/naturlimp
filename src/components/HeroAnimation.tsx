@@ -166,7 +166,7 @@ export default function HeroAnimation({ subheadline, ctaPrimary, ctaSecondary, b
           className="block font-display font-bold leading-none text-white"
           style={{ fontSize: 'clamp(180px, 26vw, 440px)', opacity: 0.03 }}
         >
-          15
+          17
         </span>
       </div>
 

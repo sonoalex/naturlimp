@@ -11,8 +11,8 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
 ---
 
 <BaseLayout
-  title="Limpieza de comunidades de vecinos en Tarragona | NaturLimp"
-  description="Servicio profesional de limpieza de comunidades en Tarragona, Reus, Salou y Cambrils. Portales, escaleras, garajes y zonas comunes. Presupuesto sin compromiso."
+  title="Limpieza y mantenimiento de comunidades en Tarragona | NaturLimp"
+  description="Empresa de limpieza y mantenimiento integral de comunidades en Tarragona, Reus y Salou. Portales, escaleras, garajes y zonas comunes. Presupuesto en 24 h."
   lang="es"
   canonical="https://naturlimp.com/es/servicios/limpieza-comunidades-tarragona/"
 >
@@ -51,6 +51,28 @@ const flat = flattenI18n(t as unknown as Record<string, unknown>);
       ]}
       zonesText="Prestamos servicio de limpieza de comunidades en Tarragona (Serrallo, Part Alta, Eixample, Campclar, Bonavista), Reus, Salou, Cambrils, Vila-seca, Torredembarra, Constantí y todos los municipios en un radio de 30 km."
       zones={['Tarragona', 'Reus', 'Salou', 'Cambrils', 'Vila-seca', 'Torredembarra', 'Constantí', 'El Vendrell', 'La Canonja', 'Altafulla']}
+      details={{
+        eyebrow: 'Mantenimiento integral de comunidades',
+        title: 'Un único proveedor para toda tu comunidad de vecinos en Tarragona',
+        paragraphs: [
+          'En NaturLimp gestionamos tanto la limpieza periódica de comunidades de vecinos como el mantenimiento integral de la finca: portales, escaleras, ascensores, garajes, jardines y piscinas comunitarias. Trabajamos directamente con administradores de fincas y presidentes de comunidad en Tarragona, Reus, Salou, Cambrils y Vila-seca.',
+          'Cada edificio tiene su propio ritmo y necesidades. Por eso asignamos personal propio y estable —sin subcontratas—, con seguro de responsabilidad civil, maquinaria profesional y productos ecológicos certificados que cuidan los suelos de mármol y terrazo sin dañarlos.',
+        ],
+      }}
+      faqs={[
+        {
+          q: '¿Cuánto cuesta la limpieza de una comunidad de vecinos en Tarragona?',
+          a: 'El precio depende del número de portales, plantas, frecuencia semanal y zonas comunes (garaje, jardín o piscina). Para una comunidad estándar en Tarragona, el servicio semanal parte desde 120 €/mes. Visitamos la finca gratis y te enviamos presupuesto cerrado en menos de 24 horas.',
+        },
+        {
+          q: '¿Ofrecéis mantenimiento integral de comunidades además de la limpieza?',
+          a: 'Sí. Podemos unificar en un solo contrato la limpieza de portales y escaleras con limpieza de parkings, jardinería, mantenimiento de piscinas comunitarias, pulido de suelos, pintura y pequeñas reparaciones eléctricas.',
+        },
+        {
+          q: '¿Trabajáis con administradores de fincas en Tarragona y comarca?',
+          a: 'Sí, colaboramos habitualmente con administradores de fincas de Tarragona, Reus, Salou, Cambrils y toda la comarca, ofreciendo interlocución directa, informes mensuales y respuesta rápida ante cualquier incidencia.',
+        },
+      ]}
     />
   </main>
   <Footer lang="es" t={flat} />

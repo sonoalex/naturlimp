@@ -7,11 +7,11 @@
     "cta": "Demana Pressupost"
   },
   "hero": {
-    "headline": "Neteja professional a Tarragona i rodalies",
-    "subheadline": "Comunitats, piscines, final d'obra i més. Equip propi, assegurança de responsabilitat civil i pressupost sense compromís.",
+    "headline": "Empresa de neteja professional a Tarragona i comarca",
+    "subheadline": "Empresa de neteja professional a Tarragona per a comunitats, oficines, locals, piscines i final d'obra. Equip propi, assegurança RC i pressupost en 24 h.",
     "cta_primary": "Demana el teu pressupost",
     "cta_secondary": "Veure serveis",
-    "badge": "Radi de servei: 30 km"
+    "badge": "Empresa de neteja a Tarragona · Radi 30 km"
   },
   "trust": {
     "years": "anys d'experiència",
@@ -58,10 +58,6 @@
       "offices": {
         "name": "Neteja d'oficines i locals",
         "desc": "Manteniment diari o periòdic per a oficines, despatxos, comerços i naus sense alterar la jornada laboral."
-      },
-      "tourist-apartments": {
-        "name": "Apartaments turístics",
-        "desc": "Neteja exprés, canvi de roba de llit, reposició d'amenities i desinfecció completa entre hostes."
       },
       "healthcare": {
         "name": "Residències, farmàcies, col·legis i centres de salut",
@@ -146,7 +142,6 @@
       "windows": "Neteja de vidres",
       "offices": "Oficines i locals comercials",
       "parking": "Neteja de pàrquings i garatges",
-      "tourist-apartments": "Apartaments turístics",
       "healthcare": "Residències, col·legis i clíniques",
       "gardening": "Jardineria i zones verdes",
       "painting": "Pintura i reformes",

@@ -87,8 +87,6 @@
     "neteja final d'obra",
     "limpieza de oficinas y locales",
     "neteja d'oficines i locals",
-    "limpieza de apartamentos turísticos",
-    "neteja d'apartaments turístics",
     "limpieza de residencias colegios y centros de salud",
     "neteja de residències col·legis i centres de salut",
     "limpieza de cristales",
@@ -175,16 +173,16 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Limpieza de apartamentos turísticos Tarragona",
-          "description": "Servicio express de limpieza, cambio de lencería, reposición y desinfección entre huéspedes vacacionales."
+          "name": "Limpieza de residencias, farmacias, colegios y centros de salud Tarragona",
+          "description": "Protocolos estrictos de desinfección e higienización para entornos sociosanitarios y educativos."
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Limpieza de residencias, farmacias, colegios y centros de salud Tarragona",
-          "description": "Protocolos estrictos de desinfección e higienización para entornos sociosanitarios y educativos."
+          "name": "Limpieza de cristales y fachadas Tarragona",
+          "description": "Limpieza profesional de cristales, escaparates, ventanales y fachadas acristaladas en altura sin andamios en Tarragona y comarca."
         }
       }
     ]

@@ -7,7 +7,21 @@ interface Props {
 
 const { title, subtitle, lang } = Astro.props;
 
-const zones = ['Tarragona', 'Reus', 'Salou', 'Cambrils', 'Vila-seca', 'Torredembarra', 'Constantí', 'La Canonja', 'Altafulla', 'El Vendrell', 'Calafell', 'Valls'];
+const isCa = lang === 'ca';
+const zones: { name: string; slug?: string }[] = [
+  { name: 'Tarragona' },
+  { name: 'Reus', slug: 'reus' },
+  { name: 'Salou', slug: 'salou' },
+  { name: 'Cambrils', slug: 'cambrils' },
+  { name: 'Vila-seca', slug: 'vila-seca' },
+  { name: 'Torredembarra', slug: 'torredembarra' },
+  { name: 'Constantí', slug: 'constanti' },
+  { name: 'La Canonja', slug: 'la-canonja' },
+  { name: 'Altafulla', slug: 'altafulla' },
+  { name: 'El Vendrell', slug: 'el-vendrell' },
+  { name: 'Calafell' },
+  { name: 'Valls', slug: 'valls' },
+];
 ---
 
 <section class="bg-[var(--color-primary)]" aria-labelledby="map-heading">
@@ -41,9 +55,20 @@ const zones = ['Tarragona', 'Reus', 'Salou', 'Cambrils', 'Vila-seca', 'Torredemb
       aria-label={lang === 'es' ? 'Municipios cubiertos' : 'Municipis coberts'}
       role="list"
     >
-      {zones.map(city => (
-        <li class="rounded-sm border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/70">
-          {city}
+      {zones.map(({ name, slug }) => (
+        <li>
+          {slug ? (
+            <a
+              href={isCa ? `/ca/neteja-professional-${slug}/` : `/es/limpieza-profesional-${slug}/`}
+              class="inline-block rounded-sm border border-white/25 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/85 hover:bg-white/15 hover:border-white/50 hover:text-white transition-colors"
+            >
+              {name}
+            </a>
+          ) : (
+            <span class="inline-block rounded-sm border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/70">
+              {name}
+            </span>
+          )}
         </li>
       ))}
     </ul>

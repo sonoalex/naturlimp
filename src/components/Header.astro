@@ -21,7 +21,6 @@ const serviceSlugMapEsToCa: Record<string, string> = {
   'electricidad-tarragona': 'electricitat-tarragona',
   'limpieza-final-obra-tarragona': 'neteja-final-obra-tarragona',
   'limpieza-oficinas-tarragona': 'neteja-oficines-tarragona',
-  'apartamentos-turisticos-tarragona': 'apartaments-turistics-tarragona',
   'limpieza-centros-salud-colegios-tarragona': 'neteja-centres-salut-colegis-tarragona',
   'limpieza-cristales-tarragona': 'neteja-vidres-tarragona',
 };
@@ -35,8 +34,13 @@ if (isCa) {
   if (currentPath === '/ca/serveis') altPath = '/servicios/';
   else if (currentPath === '/ca/contacte') altPath = '/contacto/';
   else if (currentPath === '/ca/nosaltres') altPath = '/nosotros/';
+  else if (currentPath === '/ca/avis-legal') altPath = '/aviso-legal/';
+  else if (currentPath === '/ca/politica-de-privacitat') altPath = '/politica-de-privacidad/';
+  else if (currentPath === '/ca/politica-de-cookies') altPath = '/politica-de-cookies/';
   else if (currentPath === '/ca') altPath = '/';
-  else if (currentPath.startsWith('/ca/serveis/')) {
+  else if (currentPath.startsWith('/ca/neteja-professional-')) {
+    altPath = `${currentPath.replace('/ca/neteja-professional-', '/es/limpieza-profesional-')}/`;
+  } else if (currentPath.startsWith('/ca/serveis/')) {
     const slug = currentPath.replace('/ca/serveis/', '');
     const mapped = serviceSlugMapCaToEs[slug] || slug;
     altPath = `/es/servicios/${mapped}/`;
@@ -46,8 +50,13 @@ if (isCa) {
   if (currentPath === '/servicios') altPath = '/ca/serveis/';
   else if (currentPath === '/contacto') altPath = '/ca/contacte/';
   else if (currentPath === '/nosotros') altPath = '/ca/nosaltres/';
+  else if (currentPath === '/aviso-legal') altPath = '/ca/avis-legal/';
+  else if (currentPath === '/politica-de-privacidad') altPath = '/ca/politica-de-privacitat/';
+  else if (currentPath === '/politica-de-cookies') altPath = '/ca/politica-de-cookies/';
   else if (currentPath === '/') altPath = '/ca/';
-  else if (currentPath.startsWith('/es/servicios/')) {
+  else if (currentPath.startsWith('/es/limpieza-profesional-')) {
+    altPath = `${currentPath.replace('/es/limpieza-profesional-', '/ca/neteja-professional-')}/`;
+  } else if (currentPath.startsWith('/es/servicios/')) {
     const slug = currentPath.replace('/es/servicios/', '');
     const mapped = serviceSlugMapEsToCa[slug] || slug;
     altPath = `/ca/serveis/${mapped}/`;
@@ -75,8 +84,8 @@ const serviceLinks = isCa ? [
   { label: 'Electricitat',                                          href: '/ca/serveis/electricitat-tarragona/' },
   { label: "Neteja final d'obra",                                   href: '/ca/serveis/neteja-final-obra-tarragona/' },
   { label: "Neteja d'oficines i locals",                            href: '/ca/serveis/neteja-oficines-tarragona/' },
-  { label: 'Apartaments turístics',                                 href: '/ca/serveis/apartaments-turistics-tarragona/' },
   { label: 'Residències, farmàcies, col·legis i centres de salut',   href: '/ca/serveis/neteja-centres-salut-colegis-tarragona/' },
+  { label: 'Neteja de vidres i façanes',                            href: '/ca/serveis/neteja-vidres-tarragona/' },
 ] : [
   { label: 'Limpieza comunidades',                                  href: '/es/servicios/limpieza-comunidades-tarragona/' },
   { label: 'Jardinería',                                            href: '/es/servicios/jardineria-tarragona/' },
@@ -87,8 +96,8 @@ const serviceLinks = isCa ? [
   { label: 'Electricidad',                                          href: '/es/servicios/electricidad-tarragona/' },
   { label: 'Limpieza final de obra',                                href: '/es/servicios/limpieza-final-obra-tarragona/' },
   { label: 'Limpieza de oficinas y locales',                        href: '/es/servicios/limpieza-oficinas-tarragona/' },
-  { label: 'Apartamentos turísticos',                               href: '/es/servicios/apartamentos-turisticos-tarragona/' },
   { label: 'Residencias, farmacias, colegios y centros de la salud', href: '/es/servicios/limpieza-centros-salud-colegios-tarragona/' },
+  { label: 'Limpieza de cristales y fachadas',                      href: '/es/servicios/limpieza-cristales-tarragona/' },
 ];
 
 const navLinks = [
@@ -107,7 +116,7 @@ const navLinks = [
   style="transform: translateY(-100%); transition: transform 0.3s ease-out;"
 >
   <a
-    href={isCa ? '/ca' : '/'}
+    href={isCa ? '/ca/' : '/'}
     class="flex items-center gap-2"
     aria-label="NaturLimp — Inici"
   >
@@ -175,7 +184,7 @@ const navLinks = [
       <!-- Links list -->
       <nav class="flex flex-col gap-1 py-4">
         <a
-          href={isCa ? '/ca' : '/'}
+          href={isCa ? '/ca/' : '/'}
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-[var(--color-foreground)] hover:bg-[var(--color-muted)] transition-colors"
         >
           <svg class="w-4 h-4 text-[var(--color-primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -392,7 +401,7 @@ const navLinks = [
 
   <!-- Logo -->
   <a
-    href={isCa ? '/ca' : '/'}
+    href={isCa ? '/ca/' : '/'}
     class="flex items-center gap-2 px-2 py-1 rounded-full hover:bg-[var(--color-muted)] transition-colors duration-150"
     aria-label="NaturLimp — Inicio"
   >
